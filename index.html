@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Help System</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+header{
+background:#0f172a;
+color:white;
+display:flex;
+justify-content:space-between;
+padding:20px 10%;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+.hero{
+height:90vh;
+background:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72')
+center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.overlay{
+background:rgba(0,0,0,.6);
+padding:40px;
+border-radius:20px;
+text-align:center;
+color:white;
+}
+
+.overlay h2{
+font-size:50px;
+}
+
+.overlay button{
+margin-top:20px;
+padding:15px 35px;
+border:none;
+background:#22c55e;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:60px 10%;
+}
+
+.card{
+background:white;
+padding:30px;
+text-align:center;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card i{
+font-size:40px;
+color:#22c55e;
+margin-bottom:10px;
+}
+
+.title{
+text-align:center;
+font-size:40px;
+margin:50px 0;
+}
+
+.project-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+padding:0 10%;
+}
+
+.project-card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.project-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.project-card h3{
+padding:15px;
+}
+
+.project-card p{
+padding:0 15px 20px;
+}
+
+form{
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+padding:20px;
+}
+
+input{
+padding:15px;
+border:1px solid #ddd;
+border-radius:10px;
+}
+
+form button{
+padding:15px;
+background:#22c55e;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+#message{
+text-align:center;
+font-size:20px;
+margin-top:20px;
+color:green;
+}
+
+footer{
+margin-top:60px;
+background:#0f172a;
+color:white;
+padding:40px;
+text-align:center;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Community Help System</h1>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#donate">Donate</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="overlay">
+        <h2>Helping Communities Grow</h2>
+        <p>Together We Build Better Lives</p>
+        <button id="joinBtn">Join Now</button>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="card">
+        <i class="fas fa-hand-holding-heart"></i>
+        <h2 id="donations">0</h2>
+        <p>Donations</p>
+    </div>
+
+    <div class="card">
+        <i class="fas fa-users"></i>
+        <h2 id="members">0</h2>
+        <p>Members</p>
+    </div>
+
+    <div class="card">
+        <i class="fas fa-house"></i>
+        <h2 id="projectsNum">0</h2>
+        <p>Projects</p>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="title">Community Projects</h2>
+
+    <div class="project-container">
+
+        <div class="project-card">
+            <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f8e1f1">
+            <h3>School Support</h3>
+            <p>Providing educational materials.</p>
+        </div>
+
+        <div class="project-card">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216">
+            <h3>Food Distribution</h3>
+            <p>Helping needy families.</p>
+        </div>
+
+        <div class="project-card">
+            <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d">
+            <h3>Healthcare Support</h3>
+            <p>Free medical assistance.</p>
+        </div>
+
+    </div>
+</section>
+
+<section id="donate">
+    <h2 class="title">Make Donation</h2>
+
+    <form id="donationForm">
+        <input type="text" placeholder="Your Name" required>
+
+        <input type="number" id="amount"
+        placeholder="Donation Amount" required>
+
+        <button type="submit">Donate</button>
+    </form>
+
+    <div id="message"></div>
+</section>
+
+<footer id="contact">
+    <h3>Community Help System</h3>
+    <p>Building Better Communities Together</p>
+</footer>
+
+<script>
+    let donationCounter = 0;
+    let memberCounter = 0;
+    let projectCounter = 12;
+
+function animateValue(id,end){
+
+let start = 0;
+
+let timer = setInterval(() => {
+
+start++;
+
+document.getElementById(id).textContent = start;
+
+if(start >= end){
+clearInterval(timer);
+}
+
+},20);
+
+}
+
+animateValue("donations",2500);
+animateValue("members",1200);
+animateValue("projectsNum",projectCounter);
+
+const form = document.getElementById("donationForm");
+
+form.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let amount =
+document.getElementById("amount").value;
+
+document.getElementById("message").innerHTML =
+`✅ Thank you for donating $${amount}`;
+
+form.reset();
+
+});
+
+document.getElementById("joinBtn")
+.addEventListener("click",()=>{
+
+alert("Welcome to Community Help System!");
+
+});
+</script>
+
+</body>
+</html>
